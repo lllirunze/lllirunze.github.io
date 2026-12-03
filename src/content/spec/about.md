@@ -5,9 +5,9 @@
       <a href="https://github.com/lllirunze">GitHub</a> | <a href="https://www.linkedin.com/in/runzeli2001/">LinkedIn</a> | <a href="https://stackoverflow.com/users/21977543/lllirunze">Stack Overflow</a> | <a href="/docs/cv/resume.pdf">CV</a>
     </p>
     <ul dir="auto">
-      <li>💻 I'm currently using the Linux and programming in Java.</li>
+      <li>💻 I work with Java, C#, and .NET on Linux and other platforms.</li>
       <li>🔍 I'm exploring LLM and AI Agent tools.</li>
-      <li>💼 Working as a Software Engineer in Huawei ICT.</li>
+      <li>💼 Working as a Software Engineer at DHHI, developing an intelligent operating system for scraper conveyors.</li>
       <li>💰 I'm highly motivated to earn money.</li>
       <li>💡 I'm a code porter with Ctrl-C and Ctrl-V (just kidding).</li>
       <li>🎓 Education: MSCS in NYU | B.Eng in TJU.</li>

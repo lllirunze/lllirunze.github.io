@@ -25,7 +25,7 @@ export const commands = {
 [ GitHub   ] github.com/lllirunze
 [ LinkedIn ] linkedin.com/in/runzeli2001/`,
 
-  skills: "Java | Spring | Kafka | React | Node.js",
+  skills: "Java | C# | .NET | Spring | Kafka | React | Node.js",
 
   hobbies: "🏸 Badminton | 🎱 Billiards | 🐺 Werewolf",
 
@@ -47,8 +47,11 @@ Tianjin University
 `
 [Professional Experience]
 
+Dalian Huarui Heavy Industry Group Co., Ltd.
+- Software Engineer (Dec 2026 -- Present)
+
 Huawei Technologies Co., Ltd
-- Software Engineer (Aug 2025 -- Now)
+- Software Engineer (Aug 2025 -- Nov 2026)
 
 Huawei Technologies Co., Ltd
 - Software Engineer Intern (Jun 2024 -- Aug 2024)
