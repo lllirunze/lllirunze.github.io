@@ -3,7 +3,7 @@ title: MQTT 协议原理与工业物联网中的 .NET 实践
 published: 2026-12-07
 description: '从发布订阅、QoS 与会话机制出发，用 Mosquitto、MQTTX 和 .NET 10 完成工业设备遥测的本地实验。'
 image: '../../assets/images/posts/mqtt/mqtt-broker.webp'
-tags: ['mqtt', 'iot', 'dotnet', 'c#']
+tags: ['mqtt', 'iot', 'dotnet', 'c-sharp']
 category: 'Development'
 draft: false
 lang: 'zh-CN'
