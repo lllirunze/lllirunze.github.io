@@ -138,6 +138,15 @@ Every informative image needs concise alt text that describes its meaning, not a
 filename. Credit third-party images and confirm reuse rights. Avoid unreliable
 hotlinks. Reusing the cover inline is fine when it helps explain the article.
 
+When the user explicitly asks to reserve artwork for later, use at most one or
+two Markdown image placeholders at meaningful points in the body. Write each as
+`![具体说明预期图像内容]()` so the empty destination is easy to find and the
+intended visual can be produced later. Keep the frontmatter `image` pointing to
+an existing asset. Do not substitute an HTML comment for the requested image
+syntax. Treat these explicitly requested placeholders as the sole exception to
+the no-placeholders completion check; report their count and locations when
+handing off the post, and replace them with real paths before final publication.
+
 ## Mermaid and custom directives
 
 Use Mermaid when a flow, relationship, state, or sequence is clearer visually:
@@ -184,7 +193,8 @@ Ordinary citations should remain normal links.
 - Internal slugs and local image paths exist.
 - Code fences and directives close correctly.
 - The heading outline is useful, and the conclusion adds synthesis.
-- No placeholders, fabricated facts, duplicated sections, or unused assets remain.
+- No unrequested placeholders, fabricated facts, duplicated sections, or unused
+  assets remain. Explicitly requested image placeholders follow the rule above.
 - `pnpm type-check` and `pnpm build` pass. Inspect desktop and mobile rendering
   when tables, diagrams, or images materially affect layout.
 
