@@ -11,8 +11,7 @@ recipe:
   cookMinutes: 10
 
 presentation:
-  template: portrait
-  variant: image-left
+  template: auto
   cover:
     file: cover.webp
     alt: 陶盘里盛放着番茄炒蛋

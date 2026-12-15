@@ -11,7 +11,11 @@ const { steps } = Astro.props
     {steps.map((step, index) => (
       <li>
         <span class="step-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
-        <div><p>{step.text}</p>{step.tip && <small>{step.tip}</small>}</div>
+        <div>
+          {step.title && <h3>{step.title}</h3>}
+          <p>{step.text}</p>
+          {step.tip && <small>{step.tip}</small>}
+        </div>
       </li>
     ))}
   </ol>

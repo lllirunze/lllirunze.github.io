@@ -24,7 +24,7 @@ export async function getPublishedRecipes(): Promise<RecipeEntry[]> {
       source,
       'presentation.cover.file',
     )
-    if (entry.data.presentation.template === 'duet') {
+    if ('detail' in entry.data.presentation && entry.data.presentation.detail) {
       resolveRecipeImage(
         entry.id,
         entry.data.presentation.detail.file,

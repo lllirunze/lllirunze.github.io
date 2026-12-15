@@ -20,6 +20,17 @@ const image = z
   })
   .strict()
 
+const automatic = z
+  .object({
+    template: z.literal('auto'),
+    cover: image,
+    detail: image.optional(),
+  })
+  .strict()
+const editorial = z
+  .object({ template: z.literal('editorial'), cover: image })
+  .strict()
+
 const portrait = z
   .object({
     template: z.literal('portrait'),
@@ -85,6 +96,8 @@ export type RecipeData = {
     cookMinutes?: number
   }
   presentation:
+    | { template: 'auto'; cover: RecipeImage; detail?: RecipeImage }
+    | { template: 'editorial'; cover: RecipeImage }
     | {
         template: 'portrait'
         variant: 'image-left' | 'image-right'
@@ -108,7 +121,8 @@ export type RecipeData = {
     note?: string
     group?: string
   }[]
-  steps: { text: string; uses?: string[]; tip?: string }[]
+  steps: { title?: string; text: string; uses?: string[]; tip?: string }[]
+  notes?: { title: string; text: string }[]
   publication: {
     status: 'draft' | 'published'
     order?: number
@@ -136,13 +150,14 @@ export const recipeSchema: z.ZodType<RecipeData> = z
         value && typeof value === 'object' && !Array.isArray(value)
           ? { template: 'portrait', ...value }
           : value,
-      z.discriminatedUnion('template', [portrait, duet]),
+      z.discriminatedUnion('template', [automatic, editorial, portrait, duet]),
     ),
     ingredients: z.array(ingredient).min(1),
     steps: z
       .array(
         z
           .object({
+            title: z.string().trim().min(1).optional(),
             text: z.string().trim().min(1),
             uses: z.array(z.string().regex(slugPattern)).optional(),
             tip: z.string().trim().min(1).optional(),
@@ -150,6 +165,16 @@ export const recipeSchema: z.ZodType<RecipeData> = z
           .strict(),
       )
       .min(1),
+    notes: z
+      .array(
+        z
+          .object({
+            title: z.string().trim().min(1),
+            text: z.string().trim().min(1),
+          })
+          .strict(),
+      )
+      .optional(),
     publication: z
       .object({
         status: z.enum(['draft', 'published']),
@@ -190,8 +215,8 @@ export const recipeSchema: z.ZodType<RecipeData> = z
       })
     }
     if (
-      value.presentation.template === 'duet' &&
-      value.presentation.cover.file === value.presentation.detail.file
+      'detail' in value.presentation &&
+      value.presentation.cover.file === value.presentation.detail?.file
     ) {
       ctx.addIssue({
         code: 'custom',

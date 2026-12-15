@@ -1,10 +1,13 @@
 ---
-import DuetRecipe from '@components/recipes/DuetRecipe.astro'
-import PortraitRecipe from '@components/recipes/PortraitRecipe.astro'
+import RecipeHeader from '@components/recipes/RecipeHeader.astro'
+import RecipeIngredients from '@components/recipes/RecipeIngredients.astro'
+import RecipeMethod from '@components/recipes/RecipeMethod.astro'
 import RecipePagination from '@components/recipes/RecipePagination.astro'
+import RecipePhoto from '@components/recipes/RecipePhoto.astro'
 import RecipeLayout from '@layouts/RecipeLayout.astro'
 import { getPublishedRecipes } from '@utils/recipes/collection'
 import { resolveRecipeImage } from '@utils/recipes/images'
+import { recipeLayout } from '@utils/recipes/layout'
 import type { GetStaticPaths } from 'astro'
 
 export const getStaticPaths = (async () => {
@@ -22,24 +25,40 @@ export const getStaticPaths = (async () => {
 }) satisfies GetStaticPaths
 
 const { entry, position, total, previous, next } = Astro.props
-const cover = resolveRecipeImage(entry.id, entry.data.presentation.cover.file)
-const detail =
-  entry.data.presentation.template === 'duet'
-    ? resolveRecipeImage(
-        entry.id,
-        entry.data.presentation.detail.file,
-        entry.filePath,
-        'presentation.detail.file',
-      )
-    : undefined
+const { presentation, ingredients, steps, notes } = entry.data
+const cover = resolveRecipeImage(entry.id, presentation.cover.file)
+const detail = 'detail' in presentation && presentation.detail
+const { layout, split } = recipeLayout(entry.data, cover.width / cover.height)
+const variant = 'variant' in presentation ? presentation.variant : ''
 ---
 <RecipeLayout title={entry.data.recipe.title} description={entry.data.recipe.summary || `${entry.data.recipe.title}的食材与做法`} article>
   <div class="recipe-content" data-pagefind-body data-pagefind-meta={`title:${entry.data.recipe.title}`}>
-    {entry.data.presentation.template === 'portrait' ? (
-      <PortraitRecipe data={entry.data} cover={cover} position={position} />
-    ) : detail && (
-      <DuetRecipe data={entry.data} cover={cover} detail={detail} position={position} />
-    )}
+    <article class:list={['recipe-article', layout, {
+      split, 'cover-right': variant.includes('right'), 'detail-bottom': variant.endsWith('bottom'),
+      landscape: cover.width > cover.height,
+    }]}>
+      <div class="recipe-intro">
+        <RecipeHeader recipe={entry.data.recipe} position={position} />
+        <RecipePhoto class="recipe-cover" src={cover} image={presentation.cover} role="cover" eager
+          sizes={layout === 'editorial' ? '100vw' : undefined} />
+        {detail && <RecipePhoto class="recipe-detail" src={resolveRecipeImage(entry.id, detail.file)} image={detail} role="detail" />}
+      </div>
+      <RecipeIngredients ingredients={ingredients} />
+      <RecipeMethod steps={steps} />
+      {notes?.length ? (
+        <section class="recipe-notes" aria-labelledby="notes-heading">
+          <h2 id="notes-heading">烹饪笔记 <span>KITCHEN NOTES</span></h2>
+          <div>
+            {notes.map(note => (
+              <div>
+                <h3>{note.title}</h3>
+                <p>{note.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
+    </article>
     <RecipePagination previous={previous} next={next} position={position} total={total} />
   </div>
 </RecipeLayout>
