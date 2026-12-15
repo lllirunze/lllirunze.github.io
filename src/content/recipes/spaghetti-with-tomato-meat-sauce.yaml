@@ -1,0 +1,132 @@
+schemaVersion: 1
+
+recipe:
+  title: 番茄肉酱意面
+  subtitle: Spaghetti with tomato and meat sauce
+  category: 主食
+  tags: [一人食, 意面, 冷冻备餐]
+  summary: 番茄和牛肉末小火炖成酸甜的肉酱，留一勺面水，让酱汁裹住每一根面。肉酱可以多做几份，面留到吃时再煮。
+  servings: 1
+
+presentation:
+  template: portrait
+  variant: image-left
+  cover:
+    file: cover.webp
+    alt: 米白色陶盘里的短管意面裹着番茄肉酱，表面撒有芝士碎和香草
+    caption: FIG. 01 / THE FINISHED DISH
+
+ingredients:
+  - id: spaghetti
+    name: 意大利面
+    amount: 100
+    unit: 克
+    group: 主料
+  - id: beef
+    name: 牛肉末
+    note: 80～100 克
+    group: 主料
+  - id: onion
+    name: 洋葱
+    amount: 0.5
+    unit: 个
+    group: 主料
+  - id: garlic
+    name: 大蒜
+    amount: 1
+    unit: 瓣
+    group: 主料
+  - id: tomato
+    name: 番茄（中等大小）
+    amount: 1
+    unit: 个
+    group: 主料
+  - id: tomato-paste
+    name: 番茄膏
+    amount: 1
+    unit: 小勺
+    group: 主料
+  - id: ketchup
+    name: 番茄酱
+    amount: 1
+    unit: 大勺
+    group: 主料
+  - id: oil
+    name: 橄榄油或食用油
+    amount: 1
+    unit: 大勺
+    group: 调味
+  - id: salt
+    name: 盐
+    note: 适量
+    group: 调味
+  - id: pepper
+    name: 黑胡椒
+    note: 适量
+    group: 调味
+  - id: sugar
+    name: 白糖
+    note: 半小勺～1 小勺
+    group: 调味
+  - id: water
+    name: 清水（炖酱用）
+    note: 50～100 毫升
+    group: 调味
+  - id: herbs
+    name: 干罗勒、牛至
+    note: 各少许
+    group: 可选加料
+  - id: butter
+    name: 黄油
+    amount: 5
+    unit: 克
+    group: 可选加料
+  - id: parmesan
+    name: 帕玛森芝士粉
+    note: 少许
+    group: 可选加料
+  - id: mushrooms
+    name: 蘑菇
+    note: 2～3 个
+    group: 可选加料
+  - id: carrot
+    name: 胡萝卜
+    note: 少量
+    group: 可选加料
+  - id: celery
+    name: 西芹
+    note: 少量
+    group: 可选加料
+  - id: bacon
+    name: 培根
+    note: 1～2 片
+    group: 可选加料
+
+steps:
+  - text: 烧一锅水。洋葱和蒜分别切末，番茄切丁，牛肉末拨散。若要加料，把胡萝卜和西芹切细末，蘑菇切片，培根切碎。
+    uses: [onion, garlic, tomato, beef, carrot, celery, mushrooms, bacon]
+    tip: 一人份约需 25～35 分钟。鲜番茄可换成 200 克罐装番茄，牛肉末也可换成猪肉末或牛猪混合肉末。
+  - text: 平底锅倒油，中小火炒洋葱至柔软、微微透明。胡萝卜和西芹可跟洋葱一起炒。下蒜末炒香，约 20～30 秒，再按喜好加蘑菇和培根炒香。
+    uses: [oil, onion, carrot, celery, garlic, mushrooms, bacon]
+  - text: 转中火，下牛肉末，边炒边用锅铲压散。炒到肉末变色、边缘微焦再调味。
+    uses: [beef]
+    tip: 赶时间时，直接倒入现成的意面酱，和肉末一起煮至肉熟透，跳到第 6 步煮面。
+  - text: 倒入番茄丁炒出汁，拌入番茄膏和番茄酱。加盐、黑胡椒和半小勺糖，喜欢香草味可加干罗勒和牛至。尝过酸度再决定是否补糖。
+    uses: [tomato, tomato-paste, ketchup, salt, pepper, sugar, herbs]
+    tip: 批量做酱另用这组配比：牛肉末 500 克、洋葱 2 个、蒜 4 瓣、罐装番茄 800 克、番茄膏 2 大勺、番茄酱 3～4 大勺、橄榄油 2 大勺、糖 1～2 小勺、干罗勒和牛至各 1 小勺，盐和黑胡椒适量，清水 100～200 毫升。
+  - text: 视番茄出汁多少，添 50～100 毫升清水。煮开后转小火炖 10～15 分钟，期间不时搅拌。肉末熟透、酱汁浓稠但还能缓缓流动时，可拌入黄油。
+    uses: [water, beef, butter]
+    tip: 批量做好的肉酱在拌面前按每份 150～200 克分装，尽快冷却，冷藏 2～3 天或冷冻 1～2 个月。吃前移到冷藏室解冻，加少量水，小火彻底热透。
+  - text: 趁肉酱小火炖煮，按包装标注的煮面时间倒推下锅。水开后加 1 小勺盐，放入意面，比包装时间少煮 1 分钟。舀出一小碗面水，再捞出意面沥水。
+    uses: [salt, spaghetti]
+    tip: 意面留一点硬芯，最后一分钟放到酱里煮。面最好现煮，若提前煮好，可拌几滴油冷藏，第二天热透再吃。
+  - text: 把意面放进肉酱锅，中小火翻拌 1～2 分钟。酱太干就分次加 2～3 勺面水，翻拌到酱汁均匀裹住面条。
+    uses: [spaghetti]
+    tip: 面水里的淀粉能帮油和酱汁混合，酱更容易挂在面上。
+  - text: 尝味，酌情补盐和黑胡椒。装盘后可撒帕玛森芝士粉，淋几滴橄榄油，趁热吃。
+    uses: [salt, pepper, parmesan, oil]
+
+publication:
+  status: published
+  order: 30
+  featured: true
